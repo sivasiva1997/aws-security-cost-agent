@@ -1,0 +1,9 @@
+# Demo mode (--demo) and the test suite need NOTHING beyond the Python
+# standard library -- no installs, no AWS account, no cost.
+#
+# boto3 is only needed for the optional real-account mode (--aws),
+# which uses read-only AWS APIs. Uncomment / install if you want it:
+#
+#   pip install boto3
+#
+boto3>=1.34  # optional: only for --aws mode

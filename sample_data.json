@@ -1,0 +1,166 @@
+{
+    "_comment": "FICTIONAL demo data. No real account, resources, or IDs. Shaped like the data agent.py collects from AWS in --aws mode.",
+    "account": {
+        "alias": "demo-account",
+        "root_mfa_enabled": false
+    },
+    "ebs_volumes": [
+        {
+            "attached": true,
+            "encrypted": false,
+            "id": "vol-demo0001",
+            "monthly_cost_usd": 8.0,
+            "size_gb": 100,
+            "state": "in-use",
+            "type": "gp3"
+        },
+        {
+            "attached": false,
+            "encrypted": true,
+            "id": "vol-demo0002",
+            "monthly_cost_usd": 40.0,
+            "size_gb": 500,
+            "state": "available",
+            "type": "gp3"
+        },
+        {
+            "attached": true,
+            "encrypted": true,
+            "id": "vol-demo0003",
+            "monthly_cost_usd": 20.0,
+            "size_gb": 200,
+            "state": "in-use",
+            "type": "gp2"
+        },
+        {
+            "attached": true,
+            "encrypted": true,
+            "id": "vol-demo0004",
+            "monthly_cost_usd": 4.0,
+            "size_gb": 50,
+            "state": "in-use",
+            "type": "gp3"
+        }
+    ],
+    "ec2_instances": [
+        {
+            "avg_cpu_percent_7d": 2.1,
+            "id": "i-demo0001",
+            "monthly_cost_usd": 280.0,
+            "name": "demo-forgotten-batch-box",
+            "state": "running",
+            "type": "m5.2xlarge"
+        },
+        {
+            "avg_cpu_percent_7d": 9.4,
+            "id": "i-demo0002",
+            "monthly_cost_usd": 248.0,
+            "name": "demo-oversized-api",
+            "state": "running",
+            "type": "c5.2xlarge"
+        },
+        {
+            "avg_cpu_percent_7d": 55.0,
+            "id": "i-demo0003",
+            "monthly_cost_usd": 30.0,
+            "name": "demo-healthy-web",
+            "state": "running",
+            "type": "t3.medium"
+        },
+        {
+            "avg_cpu_percent_7d": 0.0,
+            "id": "i-demo0004",
+            "monthly_cost_usd": 0.0,
+            "name": "demo-stopped-dev",
+            "state": "stopped",
+            "type": "t3.small"
+        }
+    ],
+    "elastic_ips": [
+        {
+            "associated": false,
+            "id": "eipalloc-demo0001"
+        },
+        {
+            "associated": true,
+            "id": "eipalloc-demo0002"
+        }
+    ],
+    "region": "ap-south-1",
+    "s3_buckets": [
+        {
+            "name": "demo-customer-backups",
+            "public": true
+        },
+        {
+            "name": "demo-internal-logs",
+            "public": false
+        },
+        {
+            "name": "demo-static-website-assets",
+            "public": false
+        }
+    ],
+    "security_groups": [
+        {
+            "id": "sg-demo0001",
+            "ingress": [
+                {
+                    "cidr": "0.0.0.0/0",
+                    "from_port": 22,
+                    "protocol": "tcp",
+                    "to_port": 22
+                },
+                {
+                    "cidr": "0.0.0.0/0",
+                    "from_port": 443,
+                    "protocol": "tcp",
+                    "to_port": 443
+                },
+                {
+                    "cidr": "10.0.0.0/16",
+                    "from_port": 8080,
+                    "protocol": "tcp",
+                    "to_port": 8080
+                }
+            ],
+            "name": "demo-web-servers"
+        },
+        {
+            "id": "sg-demo0002",
+            "ingress": [
+                {
+                    "cidr": "0.0.0.0/0",
+                    "from_port": 5432,
+                    "protocol": "tcp",
+                    "to_port": 5432
+                }
+            ],
+            "name": "demo-database"
+        },
+        {
+            "id": "sg-demo0003",
+            "ingress": [
+                {
+                    "cidr": "10.0.1.0/24",
+                    "from_port": 22,
+                    "protocol": "tcp",
+                    "to_port": 22
+                }
+            ],
+            "name": "demo-internal-only"
+        }
+    ],
+    "snapshots": [
+        {
+            "age_days": 412,
+            "id": "snap-demo0001",
+            "size_gb": 100
+        },
+        {
+            "age_days": 14,
+            "id": "snap-demo0002",
+            "size_gb": 50
+        }
+    ]
+}
