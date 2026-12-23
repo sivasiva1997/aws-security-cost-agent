@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # No dependencies to install: demo mode and tests are stdlib-only.
+      - name: Run unit tests
+        run: python -m unittest discover -v
+
+      - name: Demo smoke test (text)
+        run: python agent.py --demo
+
+      - name: Demo smoke test (JSON must parse)
+        run: python agent.py --demo --json > /tmp/report.json && python -m json.tool /tmp/report.json > /dev/null
